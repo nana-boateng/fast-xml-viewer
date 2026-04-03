@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    />
+    <title>Fast XML Viewer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="toolbar" aria-label="XML viewer controls">
+        <div class="toolbar-left">
+          <label class="button" for="file-input">Open XML</label>
+          <input id="file-input" type="file" accept=".xml,.xsl,.xslt,.svg,.xhtml,text/xml,application/xml" />
+          <button id="paste-toggle" class="button" type="button">Paste XML</button>
+          <button id="reload-btn" class="button" type="button" disabled>Reload</button>
+          <button id="expand-all-btn" class="button" type="button" disabled>Expand all</button>
+          <button id="collapse-all-btn" class="button" type="button" disabled>Collapse all</button>
+        </div>
+        <div class="toolbar-right">
+          <label for="search-input" class="sr-only">Search XML</label>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search (Ctrl/Cmd+F)"
+            autocomplete="off"
+            spellcheck="false"
+            disabled
+          />
+          <button id="search-prev" class="button" type="button" disabled>Prev</button>
+          <button id="search-next" class="button" type="button" disabled>Next</button>
+          <span id="search-count" class="search-count" aria-live="polite">0 matches</span>
+        </div>
+      </header>
+
+      <section class="main">
+        <aside id="paste-panel" class="paste-panel hidden" aria-label="Paste XML panel">
+          <label for="paste-area">Paste raw XML:</label>
+          <textarea id="paste-area" spellcheck="false" placeholder="&lt;root&gt;...&lt;/root&gt;"></textarea>
+          <div class="paste-actions">
+            <button id="load-paste-btn" class="button" type="button">Load pasted XML</button>
+            <button id="clear-paste-btn" class="button" type="button">Clear</button>
+          </div>
+        </aside>
+
+        <div id="drop-overlay" class="drop-overlay hidden" aria-hidden="true">
+          Drop XML file to load
+        </div>
+
+        <div
+          id="viewer"
+          class="viewer"
+          role="tree"
+          aria-label="XML content tree"
+          tabindex="0"
+        >
+          <div id="viewer-spacer" class="viewer-spacer"></div>
+          <div id="viewer-rows" class="viewer-rows"></div>
+        </div>
+      </section>
+
+      <footer class="status-bar">
+        <span id="status-text" aria-live="polite">Load an XML file to begin.</span>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
