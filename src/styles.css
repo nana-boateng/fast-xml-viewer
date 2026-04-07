@@ -165,11 +165,21 @@ body {
   font-size: 16px;
 }
 
+.drop-overlay.hidden {
+  display: none;
+}
+
 .viewer {
+  grid-column: 1 / -1;
   position: relative;
   overflow: auto;
+  min-width: 0;
   min-height: 0;
   background: var(--bg);
+}
+
+.paste-panel:not(.hidden) ~ .viewer {
+  grid-column: 2;
 }
 
 .viewer-spacer {
@@ -316,5 +326,10 @@ mark.active-search-mark {
 
   .search-input {
     width: 190px;
+  }
+
+  .viewer,
+  .paste-panel:not(.hidden) ~ .viewer {
+    grid-column: 1;
   }
 }
